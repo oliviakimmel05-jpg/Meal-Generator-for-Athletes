@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fuel Wheel - Smart Athlete Meals</title>
+<style>
+body { font-family: Arial; background: #fff; text-align: center; color:#7A0010; padding:20px; }
+.header { background:#7A0010; color:white; padding:18px; border-radius:10px; margin-bottom:25px; }
+.header h1 { margin:0; font-size:30px; }
+.row-title { margin-top:30px; font-size:22px; text-decoration:underline; }
+.meal-row { display:flex; justify-content:center; gap:18px; margin-top:18px; flex-wrap:wrap; }
+.wheel-container { display:flex; flex-direction:column; align-items:center; }
+.wheel { width:130px; height:130px; border-radius:50%; background:#7A0010; color:white; font-weight:bold; display:flex; align-items:center; justify-content:center; border:4px solid white; cursor:pointer; transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1); }
+.meal-label { margin-top:8px; font-size:14px; font-weight:bold; color:#7A0010; }
+.meal-box { border:2px solid #7A0010; border-radius:10px; padding:20px; max-width:500px; margin:20px auto 40px; text-align:left; box-shadow:0 0 12px rgba(0,0,0,0.2);}
+.meal-item { font-size:18px; margin:8px 0; color:#333; }
+.meal-description { font-size:16px; margin-top:10px; font-style:italic; color:#444; }
+button { margin-top:15px; padding:12px 26px; border:none; background:#7A0010; color:white; font-size:18px; border-radius:8px; cursor:pointer;}
+button:hover { background:#8E1620; transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<div class="header"><h1>Fuel Wheel</h1></div>
+
+<!-- Breakfast -->
+<div class="row-title">Breakfast</div>
+<div class="meal-row" id="breakfast-row">
+  <div class="wheel-container"><div class="wheel" data-type="fat">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="protein">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="carb">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="fruit">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="drink">Spin</div><div class="meal-label"></div></div>
+</div>
+<div class="meal-box">
+  <h3>Breakfast Complete Meal</h3>
+  <div class="meal-item" id="breakfast-fat">Fat: -</div>
+  <div class="meal-item" id="breakfast-protein">Protein: -</div>
+  <div class="meal-item" id="breakfast-carb">Carb: -</div>
+  <div class="meal-item" id="breakfast-fruit">Fruit: -</div>
+  <div class="meal-item" id="breakfast-drink">Drink: -</div>
+  <div class="meal-description" id="breakfast-description">-</div>
+</div>
+
+<!-- Lunch -->
+<div class="row-title">Lunch</div>
+<div class="meal-row" id="lunch-row">
+  <div class="wheel-container"><div class="wheel" data-type="fat">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="protein">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="carb">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="fruit">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="drink">Spin</div><div class="meal-label"></div></div>
+</div>
+<div class="meal-box">
+  <h3>Lunch Complete Meal</h3>
+  <div class="meal-item" id="lunch-fat">Fat: -</div>
+  <div class="meal-item" id="lunch-protein">Protein: -</div>
+  <div class="meal-item" id="lunch-carb">Carb: -</div>
+  <div class="meal-item" id="lunch-fruit">Fruit: -</div>
+  <div class="meal-item" id="lunch-drink">Drink: -</div>
+  <div class="meal-description" id="lunch-description">-</div>
+</div>
+
+<!-- Dinner -->
+<div class="row-title">Dinner</div>
+<div class="meal-row" id="dinner-row">
+  <div class="wheel-container"><div class="wheel" data-type="fat">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="protein">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="carb">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="fruit">Spin</div><div class="meal-label"></div></div>
+  <div class="wheel-container"><div class="wheel" data-type="drink">Spin</div><div class="meal-label"></div></div>
+</div>
+<div class="meal-box">
+  <h3>Dinner Complete Meal</h3>
+  <div class="meal-item" id="dinner-fat">Fat: -</div>
+  <div class="meal-item" id="dinner-protein">Protein: -</div>
+  <div class="meal-item" id="dinner-carb">Carb: -</div>
+  <div class="meal-item" id="dinner-fruit">Fruit: -</div>
+  <div class="meal-item" id="dinner-drink">Drink: -</div>
+  <div class="meal-description" id="dinner-description">-</div>
+</div>
+
+<button onclick="spinAllMeals()">Spin All Meals</button>
+
+<script>
+// Cohesive meal sets for athletes
+const mealsData = {
+  breakfast: [
+    {fat:'Almonds', protein:'Eggs', carb:'Oatmeal', fruit:'Banana', drink:'Green Smoothie', description:"Cook eggs, serve with oatmeal topped with banana slices and almonds, enjoy with a smoothie."},
+    {fat:'Peanut Butter', protein:'Greek Yogurt', carb:'Whole Grain Toast', fruit:'Berries', drink:'Coffee', description:"Spread peanut butter on toast, serve yogurt with berries, and a cup of coffee."}
+  ],
+  lunch: [
+    {fat:'Avocado', protein:'Grilled Chicken', carb:'Brown Rice', fruit:'Apple', drink:'Coconut Water', description:"Serve grilled chicken with brown rice, sliced avocado, apple on the side, and coconut water to hydrate."},
+    {fat:'Olive Oil', protein:'Salmon', carb:'Quinoa', fruit:'Pineapple', drink:'Protein Shake', description:"Bake salmon, serve with quinoa, drizzle olive oil, pineapple as dessert, and a protein shake."}
+  ],
+  dinner: [
+    {fat:'Olive Oil', protein:'Steak', carb:'Sweet Potato', fruit:'Berries', drink:'Water', description:"Grill steak, roast sweet potato with olive oil, serve berries for dessert, drink water."},
+    {fat:'Nuts', protein:'Chicken', carb:'Whole Wheat Pasta', fruit:'Kiwi', drink:'Herbal Tea', description:"Cook chicken, serve with whole wheat pasta, sprinkle nuts, kiwi for dessert, and herbal tea."}
+  ]
+};
+
+// Utility: random selection
+function getRandomItem(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+// Spin a meal and update wheels + description
+function spinMeal(mealId){
+  const mealSet = getRandomItem(mealsData[mealId]);
+  const wheels = document.querySelectorAll(`#${mealId}-row .wheel`);
+  const types = ['fat','protein','carb','fruit','drink'];
+  
+  wheels.forEach((wheel,index)=>{
+    const type = types[index];
+    const spins = 5 + Math.random()*5;
+    wheel.style.transform = `rotate(${360*spins}deg)`;
+    wheel.style.transition = 'transform 2s cubic-bezier(0.25,1,0.5,1)';
+    setTimeout(()=>{
+      const value = mealSet[type];
+      wheel.textContent = value;
+      wheel.nextElementSibling.textContent = value;
+      document.getElementById(`${mealId}-${type}`).textContent = type.charAt(0).toUpperCase()+type.slice(1)+": "+value;
+      wheel.style.transform='rotate(0deg)';
+    },2000);
+  });
+  
+  setTimeout(()=>{
+    document.getElementById(`${mealId}-description`).textContent = mealSet.description;
+  },2000);
+}
+
+// Spin all meals at once
+function spinAllMeals(){ ['breakfast','lunch','dinner'].forEach(spinMeal); }
+</script>
+
+</body>
+</html>
